@@ -291,7 +291,13 @@ def _run_loop(c: cfg.WatchConfig, storage: Storage) -> int:
                     ks_reason or "no reason given",
                 )
                 in_killswitch_mode = True
-            time.sleep(c.idle_interval_s)
+            # Sleep in 1s slices so SIGTERM/sentinel/killswitch-release are
+            # responsive — a single blocking sleep here would ignore shutdown
+            # for up to idle_interval_s (default 5min) during a pause.
+            slept = 0
+            while slept < c.idle_interval_s and not _shutdown_observed(c):
+                time.sleep(1)
+                slept += 1
             continue
         elif in_killswitch_mode:
             log.info("ingestion resumed; global killswitch released")
