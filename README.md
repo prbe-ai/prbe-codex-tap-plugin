@@ -7,11 +7,13 @@ The marketplace manifest lives at `.claude-plugin/marketplace.json` —
 Codex's plugin loader accepts that path alongside `.agents/plugins/marketplace.json`,
 so the same outer structure works in both Claude Code and Codex.
 
-## Install (in Codex)
+## Install
 
-```
-/plugin marketplace add prbe-ai/prbe-codex-tap-plugin
-/plugin install prbe-codex-tap-plugin@prbe-ai
+Run in a terminal:
+
+```bash
+codex plugin marketplace add prbe-ai/prbe-codex-tap-plugin
+codex plugin add prbe-codex-tap-plugin@prbe-ai
 ```
 
 Then pair the device with your Probe workspace from a terminal:
@@ -29,9 +31,9 @@ SessionStart hook and ship transcripts to Probe for ingestion.
 
 ## Updates
 
-```
-/plugin marketplace update prbe-ai
-/plugin install prbe-codex-tap-plugin@prbe-ai   # picks up the new version
+```bash
+codex plugin marketplace upgrade prbe-ai
+codex plugin add prbe-codex-tap-plugin@prbe-ai   # picks up the new version
 ```
 
 Codex drops new versions in their own subdir, so existing daemons keep

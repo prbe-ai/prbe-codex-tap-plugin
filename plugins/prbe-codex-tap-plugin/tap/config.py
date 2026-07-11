@@ -24,7 +24,8 @@ from typing import Any
 
 PLUGIN_NAME = "prbe-codex-tap-plugin"
 
-DEFAULT_API_BASE_URL = "https://api.prbe.ai"
+DEFAULT_API_BASE_URL = "https://api.knowledge.prbe.ai"
+RETIRED_API_BASE_URL = "https://api.prbe.ai"
 DEFAULT_ACTIVE_INTERVAL_SECONDS = 60
 DEFAULT_IDLE_INTERVAL_SECONDS = 300
 
@@ -69,7 +70,13 @@ def shutdown_sentinel(session_id: str) -> Path:
 
 
 def api_base_url() -> str:
-    return os.environ.get("PRBE_API_BASE_URL", DEFAULT_API_BASE_URL).rstrip("/")
+    configured = os.environ.get("PRBE_API_BASE_URL", DEFAULT_API_BASE_URL).rstrip("/")
+    # The original production hostname was retired. Transparently migrate the
+    # exact legacy override so an old shell profile cannot pin the tap to an
+    # NXDOMAIN endpoint forever; custom development origins remain untouched.
+    if configured == RETIRED_API_BASE_URL:
+        return DEFAULT_API_BASE_URL
+    return configured
 
 
 def _parse_positive_int(value: Any) -> int | None:

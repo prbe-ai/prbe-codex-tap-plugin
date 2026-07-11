@@ -1,8 +1,8 @@
 """CLI dispatch: `python -m tap <subcommand>`.
 
-Install + registration are owned by Claude Code's plugin system — users
-add the marketplace via `/plugin marketplace add prbe-ai/prbe-codex-tap-plugin`
-and install via `/plugin install prbe-codex-tap-plugin@prbe-ai`. This CLI only
+Install + registration are owned by Codex's plugin system — users add the
+marketplace via `codex plugin marketplace add prbe-ai/prbe-codex-tap-plugin`
+and install via `codex plugin add prbe-codex-tap-plugin@prbe-ai`. This CLI only
 covers the plugin's runtime behavior (the daemon and the device pairing).
 """
 

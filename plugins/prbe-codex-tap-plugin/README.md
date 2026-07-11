@@ -1,7 +1,7 @@
 # prbe-codex-tap-plugin
 
 A Codex CLI plugin that ships per-session Codex rollout transcripts to
-Probe (`api.prbe.ai/webhooks/codex`) for ingestion. Runs as a session-
+Probe (`api.knowledge.prbe.ai/webhooks/codex`) for ingestion. Runs as a session-
 scoped daemon spawned by Codex's `SessionStart` hook; the daemon exits
 on its own via orphan detection once Codex closes the rollout file
 (Codex has no SessionEnd hook).
@@ -10,12 +10,11 @@ Zero runtime dependencies (stdlib only); Python 3.11+.
 
 ## Install
 
-This plugin is published through the `prbe-ai` marketplace. From inside
-Codex:
+This plugin is published through the `prbe-ai` marketplace. In a terminal:
 
-```
-/plugin marketplace add prbe-ai/prbe-codex-tap-plugin
-/plugin install prbe-codex-tap-plugin@prbe-ai
+```bash
+codex plugin marketplace add prbe-ai/prbe-codex-tap-plugin
+codex plugin add prbe-codex-tap-plugin@prbe-ai
 ```
 
 Then pair this laptop with your Probe workspace from a terminal. The `*/`
@@ -105,7 +104,7 @@ session id and waits patiently (up to 30 minutes) for it to appear.
 
 | Variable | Purpose |
 |----------|---------|
-| `PRBE_API_BASE_URL` | Override base URL (default `https://api.prbe.ai`). |
+| `PRBE_API_BASE_URL` | Override base URL (default `https://api.knowledge.prbe.ai`; the retired `https://api.prbe.ai` value is migrated automatically). |
 | `PRBE_CODEX_SESSIONS_DIR` | Override `~/.codex/sessions` (testing). |
 | `PRBE_CODEX_TAP_ACTIVE_INTERVAL_SECONDS` | Override active interval. |
 | `PRBE_CODEX_TAP_IDLE_INTERVAL_SECONDS` | Override idle interval. |
