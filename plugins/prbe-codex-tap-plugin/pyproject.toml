@@ -1,7 +1,7 @@
 [project]
 name = "prbe-codex-tap-plugin"
-version = "0.2.5"
-description = "Claude Code plugin: ships per-session transcripts to Probe for ingestion"
+version = "0.1.1"
+description = "Codex CLI plugin: ships per-session transcripts to Probe for ingestion"
 requires-python = ">=3.11"
 dependencies = []
 

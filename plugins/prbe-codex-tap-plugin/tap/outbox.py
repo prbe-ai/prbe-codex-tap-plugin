@@ -33,7 +33,7 @@ def build_batch_body(
     base_line_no: int,
     lines: list[bytes],
 ) -> bytes | None:
-    """Construct the JSON body for /webhooks/claude_code.
+    """Construct the JSON body for /webhooks/codex.
 
     Each line is parsed JSON, then run through `sanitize_event` to strip
     Anthropic API metadata (usage, iterations, cache_creation, thinking

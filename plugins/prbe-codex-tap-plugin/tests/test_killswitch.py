@@ -50,7 +50,7 @@ def test_returns_enabled_true_when_server_says_enabled() -> None:
     resp = _make_response(status=200, body={"ingest_enabled": True, "reason": None})
     with mock.patch("tap.killswitch.httpclient.get_json", return_value=resp):
         enabled, reason = killswitch.is_ingestion_enabled(
-            token="t", base_url="https://api.prbe.ai"
+            token="t", base_url="https://api.knowledge.prbe.ai"
         )
     assert enabled is True
     assert reason is None
@@ -64,7 +64,7 @@ def test_returns_disabled_with_reason_when_server_says_so() -> None:
     )
     with mock.patch("tap.killswitch.httpclient.get_json", return_value=resp):
         enabled, reason = killswitch.is_ingestion_enabled(
-            token="t", base_url="https://api.prbe.ai"
+            token="t", base_url="https://api.knowledge.prbe.ai"
         )
     assert enabled is False
     assert reason == "maintenance"

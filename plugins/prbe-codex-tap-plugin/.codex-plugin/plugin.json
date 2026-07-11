@@ -1,5 +1,22 @@
 {
   "name": "prbe-codex-tap-plugin",
   "description": "Codex CLI plugin: ships per-session transcripts to Probe for ingestion",
-  "version": "0.1.0"
+  "version": "0.1.1",
+  "author": {
+    "name": "Probe",
+    "url": "https://prbe.ai"
+  },
+  "homepage": "https://prbe.ai",
+  "repository": "https://github.com/prbe-ai/prbe-codex-tap-plugin",
+  "keywords": ["probe", "codex", "ingestion", "knowledge"],
+  "interface": {
+    "displayName": "Probe Codex Tap",
+    "shortDescription": "Streams Codex sessions into Probe.",
+    "longDescription": "Automatically streams Codex session transcripts into your team's Probe operational memory.",
+    "developerName": "Probe",
+    "category": "Productivity",
+    "capabilities": ["Background sync"],
+    "websiteURL": "https://prbe.ai",
+    "defaultPrompt": ["Help me verify that Codex sessions are streaming into Probe."]
+  }
 }
